@@ -23,6 +23,8 @@ This repository is currently in early development with minimal content. The prim
 - The repository currently contains only placeholder files.
 - No architectural patterns or layers have been defined yet.
 
+## 生成txt文件必须参考@./gitflowus.md
+
 ## Repository Structure
 
 ```

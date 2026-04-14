@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Gallery - Design to HTML</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Login Section */
+        .login-section {
+            width: 800px;
+            height: 600px;
+            background: linear-gradient(0deg, #E3F2FD, #FFFFFF);
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+
+        .login-form {
+            width: 400px;
+            background: #FFFFFF;
+            border-radius: 8px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333333;
+            text-align: center;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: normal;
+            color: #555555;
+        }
+
+        .form-input {
+            height: 40px;
+            background: #FFFFFF;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            padding: 12px;
+            font-size: 14px;
+            color: #333;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4F46E5;
+        }
+
+        .form-input::placeholder {
+            color: #888888;
+        }
+
+        .login-button {
+            height: 48px;
+            background: #4F46E5;
+            border-radius: 6px;
+            border: none;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .login-button:hover {
+            background: #4338CA;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #666666;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 400px;
+        }
+
+        .gallery-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .gallery-desc {
+            font-size: 14px;
+            font-weight: normal;
+            color: #666666;
+            margin-bottom: 8px;
+        }
+
+        .gallery-frame {
+            width: 400px;
+            height: 300px;
+            background: #F8F9FA;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-row {
+            display: flex;
+            gap: 16px;
+            height: 50%;
+        }
+
+        .gallery-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .gallery-item {
+            flex: 1;
+            border-radius: 4px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Specific image backgrounds */
+        .img1 { background-image: url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        .img2 { background-image: url('https://images.unsplash.com/photo-1550867425-8c6b4b6b5b5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        .img3 { background-image: url('https://images.unsplash.com/photo-1550867425-8c6b4b6b5b5f?ixlib=rb-4.0.3&auto=format&fit=crop&w-600&q=80'); }
+        .img4 { background-image: url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+
+        /* Gradient items */
+        .gradient1 { background: linear-gradient(0deg, #667eea, #764ba2); }
+        .gradient2 { background: linear-gradient(0deg, #f093fb, #f5576c); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .login-section, .gallery-section {
+                width: 100%;
+                max-width: 500px;
+            }
+            .login-form {
+                width: 100%;
+            }
+            .gallery-frame {
+                width: 100%;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <section class="login-section">
+            <h1 class="login-title">Login</h1>
+            <form class="login-form" id="loginForm">
+                <h2 class="form-title">Login</h2>
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-input" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••">
+                </div>
+                <button type="submit" class="login-button">Login</button>
+            </form>
+            <p class="footer">© 2026 MyApp. All rights reserved.</p>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="gallery-title">图片设计稿</h2>
+            <p class="gallery-desc">四张图片的简单设计</p>
+            <div class="gallery-frame">
+                <!-- First row with two columns -->
+                <div class="gallery-row">
+                    <div class="gallery-col">
+                        <div class="gallery-item img1"></div>
+                        <div class="gallery-item img2"></div>
+                    </div>
+                    <div class="gallery-col">
+                        <div class="gallery-item img3"></div>
+                        <div class="gallery-item img4"></div>
+                    </div>
+                </div>
+                <!-- Second row with two columns -->
+                <div class="gallery-row">
+                    <div class="gallery-col">
+                        <div class="gallery-item gradient1"></div>
+                        <div class="gallery-item gradient2"></div>
+                    </div>
+                    <div class="gallery-col">
+                        <div class="gallery-item img3"></div>
+                        <div class="gallery-item img4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simple form submission handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username && password) {
+                alert(`Login attempted with username: ${username}`);
+                // In a real application, you would send data to a server here
+            } else {
+                alert('Please fill in both username and password.');
+            }
+        });
+
+        // Add hover effects to gallery items
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
